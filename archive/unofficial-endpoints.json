@@ -20,7 +20,8 @@
       "notes": "Server-rendered HTML; parse pnr-result-section. Third-party site, not IRCTC. Real PNR output is personal data; use placeholders in tests.",
       "client": "endpoints/rail/pnr-status/railmitra.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "html-scrape"
     },
     {
       "id": "erail-seat-availability",
@@ -43,7 +44,8 @@
       "notes": "Send SignalR handshake then invoke RequestData with ['Seats', JSON]. Hub occasionally drops connections; client retries.",
       "client": "endpoints/rail/seat-availability/erail.mjs",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "tradingview-scanner",
@@ -69,7 +71,8 @@
       "notes": "Undocumented screener endpoint used by the web app. POST JSON body; returns totalCount and data[{s,d[]}].",
       "client": "endpoints/finance/tradingview-scan/tradingview.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "groww-live-price",
@@ -89,7 +92,8 @@
       "notes": "Internal stocks_data API used by Groww web. No cookies needed from tested IP.",
       "client": "endpoints/finance/groww-quote/groww.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "tickertape-search",
@@ -107,7 +111,8 @@
       "notes": "Internal search backend; response data.stocks[].",
       "client": "endpoints/finance/tickertape-search/tickertape.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "coinmarketcap-listing",
@@ -125,7 +130,8 @@
       "notes": "data-api/v3 web backend, separate from the keyed official CoinMarketCap API.",
       "client": "endpoints/finance/coinmarketcap-listing/coinmarketcap.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "nse-all-indices",
@@ -141,7 +147,8 @@
       "notes": "Browser-session endpoint behind Akamai; some IPs get 403. Send browser UA; may need cookies in stricter sessions.",
       "client": "endpoints/finance/nse-all-indices/nseindices.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "google-translate-clients5",
@@ -161,7 +168,8 @@
       "notes": "Undocumented endpoint. The older translate.googleapis.com gtx route often returns 429 from shared IPs; clients5 worked.",
       "client": "endpoints/translate/google-translate/googletranslate.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "steam-appdetails",
@@ -179,7 +187,8 @@
       "notes": "Used by Steam store pages; appids filter is required.",
       "client": "endpoints/media/steam-appdetails/steam.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "imdb-suggestion",
@@ -197,7 +206,8 @@
       "notes": "Internal suggestion host used by imdb.com search box. Returns ids, titles, years, stars, poster URLs.",
       "client": "endpoints/media/imdb-suggest/imdb.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "google-suggest",
@@ -216,7 +226,8 @@
       "notes": "Unofficial suggest endpoint. Response is a JSON array served as text/javascript; client parses it as JSON.",
       "client": "endpoints/search/google-suggest/googlesuggest.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "urban-dictionary-define",
@@ -234,7 +245,8 @@
       "notes": "Undocumented v0 JSON endpoint used by the site's frontend.",
       "client": "endpoints/reference/urban-dictionary/urbandictionary.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "cloudflare-trace",
@@ -250,7 +262,8 @@
       "notes": "Available on any Cloudflare-fronted domain as /cdn-cgi/trace; plain key=value lines. Also sees the prober's own IP.",
       "client": "endpoints/utilities/cloudflare-trace/cftrace.py",
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "internal-undocumented"
     },
     {
       "id": "youtube-search-html",
@@ -268,7 +281,8 @@
       "notes": "HTML scrape; parse ytInitialData. May show consent/anti-bot interstitials depending on IP and region.",
       "client": null,
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "html-scrape"
     },
     {
       "id": "flipkart-search-html",
@@ -286,7 +300,8 @@
       "notes": "HTML scrape; product list is embedded in JSON script blocks. Heavy anti-bot/consent handling can appear.",
       "client": null,
       "verified": "2026-12-27",
-      "status": "live"
+      "status": "live",
+      "api_class": "html-scrape"
     }
   ]
 }

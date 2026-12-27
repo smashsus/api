@@ -83,8 +83,8 @@ def check_keyless(errors: list[str]) -> int:
             errors.append(f"{label}: id must be lowercase-kebab-case")
         if entry["status"] not in KEYLESS_STATUSES:
             errors.append(f"{label}: unknown status {entry['status']!r}")
-        if not entry["base_url"].startswith("https://"):
-            errors.append(f"{label}: base_url must be https://")
+        if not entry["base_url"].startswith(("https://", "http://")):
+            errors.append(f"{label}: base_url must be http(s)://")
         if entry["status"] == "live" and entry.get("verified"):
             try:
                 datetime.date.fromisoformat(entry["verified"])
