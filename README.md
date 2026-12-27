@@ -66,13 +66,23 @@ endpoints/
 
 | Source | Snapshot | Notes |
 |---|---:|---|
-| [public-apis/public-apis](https://github.com/public-apis/public-apis) | 1,360 | auth=No, HTTPS=Yes rows |
+| [public-apis/public-apis](https://github.com/public-apis/public-apis) | 2,849 (1,360 no-auth+HTTPS) | full table + filtered view |
 | [public-api-lists/public-api-lists](https://github.com/public-api-lists/public-api-lists) | 127 (72 no-auth+HTTPS) | auth + HTTPS annotations |
 | [n0shake/Public-APIs](https://github.com/n0shake/Public-APIs) | 481 | open-source / paid / unknown, no auth column |
 | [APIs.guru openapi-directory](https://github.com/APIs-guru/openapi-directory) | 2,529 | OpenAPI spec metadata, all auth kinds |
 | local keyless-apis snapshot | 79 | keyless AI/search/utility endpoints |
 
-Merged `catalog/noauth-https.json` / `.csv`: **1,396** unique entries (72 public-api-lists rows, 36 also in public-apis). Each row carries a `sources` list. Refresh network sources with `python3 catalog/refresh.py`.
+Merged `catalog/noauth-https.json` / `.csv`: **1,396** unique entries (public-api-lists 72, 36 also in public-apis). Each row carries a `sources` list.
+
+## Archive
+
+[`archive/`](archive/) holds the unfiltered dump of everything: **5,872 unique API entries** across all five sources and all auth types.
+
+- `archive/all-apis.json` / `.csv` — merged rows with `host`, `auth`, `https`, `category`, `description`, `sources`, plus `swagger_url`, `endpoint`, `access`, etc.
+- `archive/by-source/*.md` — readable per-source indexes (2,849 + 127 + 481 + 2,529 + 79 source rows)
+- `archive/query.py` — local search: `python3 archive/query.py weather --limit 20` or `--auth No --category Finance`
+
+Refresh everything with `python3 catalog/refresh.py` (rebuilds catalog + archive).
 
 ## Rules
 
