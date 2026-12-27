@@ -43,9 +43,9 @@ Two registries live under [`archive/`](archive/):
    - 13 map to clients under `endpoints/`; 2 are scrape-only HTML entries (`youtube-search-html`, `flipkart-search-html`)
    - each entry records service, kind (`html-scrape`, `internal-json-api`, `signalr-websocket`, `internal-text-endpoint`), method, URL template, auth (`none`), format, params, notes, client path, verified date and status
 
-2. **`keyless-apis.json` / `.csv`** — merged keyless registry, 92 entries:
-   - **58 live** keyless endpoints: mcp-search 16, llm 12, search-rest 6, image 5, search 3, scrape 3, tts 3, weather 2, decision 2, classify 1, embedding 1, knowledge 1, media 1, reference 1, translate 1 — all re-probed 2026-12-27
-   - 34 non-live entries kept with reasons: rejected 18, dead 8, unverified 3, down 3, degraded 1, catalog-only 1
+2. **`keyless-apis.json` / `.csv`** — merged keyless registry, 140 entries:
+   - **100 live** keyless endpoints: mcp-search 16, llm 12, search-rest 6, dev 6, finance 6, image 5, network 5, reference 5, weather 5, geo 4, fun 4, search 3, scrape 3, tts 3, data 3, decision 2, media 2, news 2, science 2, classify 1, embedding 1, knowledge 1, time 1, test data 1, translate 1 — all re-probed 2026-12-27
+   - 40 non-live entries kept with reasons: rejected 24, dead 8, unverified 3, down 3, degraded 1, catalog-only 1
    - includes upstream `base_url`, `endpoint`, `auth`, `example`, limits notes, `raw_status`, `source_url`, and `live_check` results
 
 Run `python3 archive/validate.py` to check both registries.

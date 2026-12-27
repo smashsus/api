@@ -1,8 +1,8 @@
 {
-  "description": "Keyless API registry (v2 merged): unofficial/no-auth endpoints plus rejected/dead entries kept for reference.",
+  "description": "Keyless API registry: keyless/unofficial data endpoints (LLM, MCP, search, finance, geo, weather, dev, science, data) plus rejected/dead entries kept for reference.",
   "source": "keyless-apis-v2.csv (snapshot 2026-12-19) + keyless-apis.csv + live probes 2026-12-27",
   "snapshot_date": "2026-12-27",
-  "count": 92,
+  "count": 140,
   "apis": [
     {
       "id": "classifier-dev",
@@ -24,6 +24,108 @@
       },
       "source_language": "zh/en",
       "source_url": "https://www.nodeloc.com/t/99035"
+    },
+    {
+      "id": "agify-io",
+      "service": "Agify.io",
+      "category": "data",
+      "base_url": "https://api.agify.io",
+      "endpoint": "GET /?name={name}",
+      "auth": "none",
+      "example": "michael",
+      "description": "Age prediction from first names; free anonymous quota.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 429,
+        "content_type": "application/json",
+        "note": "returned 200 earlier in the same session; free quota rate-limited at re-probe"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "genderize-io",
+      "service": "Genderize.io",
+      "category": "data",
+      "base_url": "https://api.genderize.io",
+      "endpoint": "GET /?name={name}",
+      "auth": "none",
+      "example": "alex",
+      "description": "Gender probability from first names; free anonymous quota.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 429,
+        "content_type": "application/json",
+        "note": "returned 200 earlier in the same session; free quota rate-limited at re-probe"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "nationalize-io",
+      "service": "Nationalize.io",
+      "category": "data",
+      "base_url": "https://api.nationalize.io",
+      "endpoint": "GET /?name={name}",
+      "auth": "none",
+      "example": "nixon",
+      "description": "Name nationality prediction; live probe returned 429 request limit reached (free quota is small).",
+      "tested": "probe failed 2026-12-27",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (probe)",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 429,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "restcountries",
+      "service": "REST Countries",
+      "category": "data",
+      "base_url": "https://restcountries.com",
+      "endpoint": "GET /v3.1/name/{name}",
+      "auth": "none",
+      "example": "india",
+      "description": "Country data; v3.1 returned 200 with a deprecation error payload on 2026-12-27 (404 from probes: 200 JSON success=false).",
+      "tested": "probe failed 2026-12-27",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (probe)",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "worldbank-api",
+      "service": "World Bank API",
+      "category": "data",
+      "base_url": "https://api.worldbank.org",
+      "endpoint": "GET /v2/country/{iso}?format=json",
+      "auth": "none",
+      "example": "IND",
+      "description": "Country metadata and development indicators (v2/country/{iso}/indicator/{code}).",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json;charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
     },
     {
       "id": "ai-sense-decide",
@@ -68,6 +170,126 @@
       "source_url": "https://www.nodeloc.com/t/99035"
     },
     {
+      "id": "crates-io",
+      "service": "crates.io API",
+      "category": "dev",
+      "base_url": "https://crates.io",
+      "endpoint": "GET /api/v1/crates/{crate}",
+      "auth": "none",
+      "example": "serde",
+      "description": "Rust crate metadata and versions. crates.io asks for a descriptive User-Agent.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "dockerhub-v2",
+      "service": "Docker Hub registry API",
+      "category": "dev",
+      "base_url": "https://hub.docker.com",
+      "endpoint": "GET /v2/repositories/{namespace}/{repo}/",
+      "auth": "none",
+      "example": "library/nginx",
+      "description": "Repository metadata, pull counts, tags.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "github-rest",
+      "service": "GitHub REST API",
+      "category": "dev",
+      "base_url": "https://api.github.com",
+      "endpoint": "GET /repos/{owner}/{repo}",
+      "auth": "none",
+      "example": "python/cpython",
+      "description": "Repos, issues, users, releases; keyless 60 req/hour per IP.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "npm-registry",
+      "service": "npm registry",
+      "category": "dev",
+      "base_url": "https://registry.npmjs.org",
+      "endpoint": "GET /{package}/latest",
+      "auth": "none",
+      "example": "express",
+      "description": "Package manifest, latest version, dependencies.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "nuget-index",
+      "service": "NuGet flat container",
+      "category": "dev",
+      "base_url": "https://api.nuget.org",
+      "endpoint": "GET /v3-flatcontainer/{id}/index.json",
+      "auth": "none",
+      "example": "newtonsoft.json",
+      "description": "List of published versions for a NuGet package.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "pypi-json",
+      "service": "PyPI JSON API",
+      "category": "dev",
+      "base_url": "https://pypi.org",
+      "endpoint": "GET /pypi/{package}/json",
+      "auth": "none",
+      "example": "requests",
+      "description": "Package metadata, releases, project URLs.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
       "id": "ovhcloud-embeddings",
       "service": "OVHcloud Embeddings",
       "category": "embedding",
@@ -87,6 +309,346 @@
       },
       "source_language": "zh/en",
       "source_url": "https://www.nodeloc.com/t/99035"
+    },
+    {
+      "id": "binance-ticker",
+      "service": "Binance public ticker",
+      "category": "finance",
+      "base_url": "https://api.binance.com",
+      "endpoint": "GET /api/v3/ticker/price?symbol={pair}",
+      "auth": "none",
+      "example": "BTCUSDT",
+      "description": "Spot last price for a pair; public market-data endpoint, no key.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json;charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "coingecko-simple-price",
+      "service": "CoinGecko simple price",
+      "category": "finance",
+      "base_url": "https://api.coingecko.com",
+      "endpoint": "GET /api/v3/simple/price?ids={coins}&vs_currencies={currencies}",
+      "auth": "none",
+      "example": "bitcoin -> usd",
+      "description": "Spot prices for coins; public demo tier is rate-limited and keyless.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "dexscreener-search",
+      "service": "DexScreener search",
+      "category": "finance",
+      "base_url": "https://api.dexscreener.com",
+      "endpoint": "GET /latest/dex/search?q={query}",
+      "auth": "none",
+      "example": "SOL",
+      "description": "DEX pair search across chains with price, liquidity and volume.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "frankfurter-rates",
+      "service": "Frankfurter FX rates",
+      "category": "finance",
+      "base_url": "https://api.frankfurter.app",
+      "endpoint": "GET /latest?from={base}&to={quote}",
+      "auth": "none",
+      "example": "USD -> INR",
+      "description": "ECB reference exchange rates, no key, daily.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "geckoterminal-networks",
+      "service": "GeckoTerminal networks",
+      "category": "finance",
+      "base_url": "https://api.geckoterminal.com",
+      "endpoint": "GET /api/v2/networks",
+      "auth": "none",
+      "example": "eth, solana, ...",
+      "description": "List of DEX networks supported by GeckoTerminal.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "open-er-api-rates",
+      "service": "ExchangeRate-API open rates",
+      "category": "finance",
+      "base_url": "https://open.er-api.com",
+      "endpoint": "GET /v6/latest/{base}",
+      "auth": "none",
+      "example": "USD",
+      "description": "Free daily FX rates for 160+ currencies, no key.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "stooq",
+      "service": "Stooq CSV quotes",
+      "category": "finance",
+      "base_url": "https://stooq.com",
+      "endpoint": "GET /q/l/?s={symbol}&f=sd2t2ohlcv&h&e=csv",
+      "auth": "none",
+      "example": "aapl.us",
+      "description": "Historical/quote CSV; probe returned 404 on 2026-12-27.",
+      "tested": "probe failed 2026-12-27",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (probe)",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 404,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "yahoo-finance-chart",
+      "service": "Yahoo Finance chart",
+      "category": "finance",
+      "base_url": "https://query1.finance.yahoo.com",
+      "endpoint": "GET /v8/finance/chart/{symbol}?range=1d&interval=1d",
+      "auth": "none",
+      "example": "AAPL",
+      "description": "Yahoo chart JSON; query1/query2 returned 429 Too Many Requests from this IP (needs crumb/cookie in stricter cases).",
+      "tested": "probe failed 2026-12-27",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (probe)",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 429,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "advice-slip",
+      "service": "Advice Slip API",
+      "category": "fun",
+      "base_url": "https://api.adviceslip.com",
+      "endpoint": "GET /advice",
+      "auth": "none",
+      "example": "-",
+      "description": "Random advice slip.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "catfact-ninja",
+      "service": "Cat Facts",
+      "category": "fun",
+      "base_url": "https://catfact.ninja",
+      "endpoint": "GET /fact",
+      "auth": "none",
+      "example": "-",
+      "description": "Random cat fact JSON.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "dog-ceo",
+      "service": "Dog CEO API",
+      "category": "fun",
+      "base_url": "https://dog.ceo",
+      "endpoint": "GET /api/breeds/image/random",
+      "auth": "none",
+      "example": "-",
+      "description": "Random dog image by breed.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "open-trivia-db",
+      "service": "Open Trivia DB",
+      "category": "fun",
+      "base_url": "https://opentdb.com",
+      "endpoint": "GET /api.php?amount={n}",
+      "auth": "none",
+      "example": "1",
+      "description": "Trivia questions with category/difficulty filters.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "nominatim-search",
+      "service": "OpenStreetMap Nominatim",
+      "category": "geo",
+      "base_url": "https://nominatim.openstreetmap.org",
+      "endpoint": "GET /search?q={query}&format=json",
+      "auth": "none",
+      "example": "Mumbai",
+      "description": "OSM geocoding/search. Needs a real identifying User-Agent and <=1 req/s; attribution required.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "open-meteo-geocoding",
+      "service": "Open-Meteo geocoding",
+      "category": "geo",
+      "base_url": "https://geocoding-api.open-meteo.com",
+      "endpoint": "GET /v1/search?name={place}",
+      "auth": "none",
+      "example": "Mumbai",
+      "description": "Place name to lat/lon, country, timezone.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "osrm-demo-route",
+      "service": "OSRM demo routing",
+      "category": "geo",
+      "base_url": "https://router.project-osrm.org",
+      "endpoint": "GET /route/v1/driving/{lon},{lat};{lon2},{lat2}?overview=false",
+      "auth": "none",
+      "example": "Mumbai -> Pune",
+      "description": "Road distance/duration from the public OSRM demo server; fair-use only.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "overpass-api",
+      "service": "Overpass API",
+      "category": "geo",
+      "base_url": "https://overpass-api.de",
+      "endpoint": "POST /api/interpreter",
+      "auth": "none",
+      "example": "-",
+      "description": "OSM Overpass query; plain GET probe returned 406 (needs POST body/query format).",
+      "tested": "probe failed 2026-12-27",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (probe)",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 406,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "photon-geocoder",
+      "service": "Photon (Komoot) geocoder",
+      "category": "geo",
+      "base_url": "https://photon.komoot.io",
+      "endpoint": "GET /api/?q={query}",
+      "auth": "none",
+      "example": "Mumbai",
+      "description": "OSM-based autocomplete/geocoding, GeoJSON output.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
     },
     {
       "id": "dicebear-avatars",
@@ -1236,6 +1798,186 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "picsum-info",
+      "service": "Lorem Picsum info",
+      "category": "media",
+      "base_url": "https://picsum.photos",
+      "endpoint": "GET /id/{id}/info",
+      "auth": "none",
+      "example": "1",
+      "description": "Placeholder photo metadata and URLs.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "google-dns-resolve",
+      "service": "Google Public DNS JSON",
+      "category": "network",
+      "base_url": "https://dns.google",
+      "endpoint": "GET /resolve?name={name}&type={type}",
+      "auth": "none",
+      "example": "example.com A",
+      "description": "DNS-over-HTTPS JSON resolver.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "ipapi-co",
+      "service": "ipapi.co",
+      "category": "network",
+      "base_url": "https://ipapi.co",
+      "endpoint": "GET /json/",
+      "auth": "none",
+      "example": "-",
+      "description": "IP geolocation; returned Cloudflare 403 from this IP on live probe.",
+      "tested": "probe failed 2026-12-27",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (probe)",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 403,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "ipinfo",
+      "service": "ipinfo.io",
+      "category": "network",
+      "base_url": "https://ipinfo.io",
+      "endpoint": "GET /json (or /{ip}/json)",
+      "auth": "none",
+      "example": "caller IP geolocation",
+      "description": "IP geolocation/ASN JSON; free without token is limited per IP.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "ipwho-is",
+      "service": "ipwho.is",
+      "category": "network",
+      "base_url": "https://ipwho.is",
+      "endpoint": "GET /{ip}",
+      "auth": "none",
+      "example": "8.8.8.8",
+      "description": "Keyless IP geolocation, ASN, timezone, flag.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "rdap-org",
+      "service": "RDAP bootstrap lookup",
+      "category": "network",
+      "base_url": "https://rdap.org",
+      "endpoint": "GET /domain/{domain} (also /ip/{ip})",
+      "auth": "none",
+      "example": "example.com",
+      "description": "Registration data (WHOIS replacement) for domains and IPs.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/rdap+json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "urlscan-search",
+      "service": "urlscan.io search",
+      "category": "network",
+      "base_url": "https://urlscan.io",
+      "endpoint": "GET /api/v1/search/?q={query}",
+      "auth": "none",
+      "example": "domain:example.com",
+      "description": "Search scanned URLs/domains; key and structured data.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "google-news-rss",
+      "service": "Google News RSS",
+      "category": "news",
+      "base_url": "https://news.google.com",
+      "endpoint": "GET /rss/search?q={query}",
+      "auth": "none",
+      "example": "india",
+      "description": "Topic/query news feed as RSS XML (undocumented stable route, no key).",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/xml; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "hn-firebase",
+      "service": "Hacker News Firebase API",
+      "category": "news",
+      "base_url": "https://hacker-news.firebaseio.com",
+      "endpoint": "GET /v0/topstories.json (also /v0/item/{id}.json)",
+      "auth": "none",
+      "example": "top story IDs",
+      "description": "Official Hacker News Firebase backend; keyless JSON.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
       "id": "bansosai",
       "service": "bansosAI",
       "category": "other-rejected",
@@ -1314,6 +2056,86 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "datamuse",
+      "service": "Datamuse API",
+      "category": "reference",
+      "base_url": "https://api.datamuse.com",
+      "endpoint": "GET /words?rel_rhy={word} (also ml=, sl=, sp=)",
+      "auth": "none",
+      "example": "rhymes / synonyms",
+      "description": "Word finding: rhymes, synonyms, associated words, spelling patterns.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "dictionaryapi-dev",
+      "service": "Free Dictionary API",
+      "category": "reference",
+      "base_url": "https://api.dictionaryapi.dev",
+      "endpoint": "GET /api/v2/entries/en/{word}",
+      "auth": "none",
+      "example": "hello",
+      "description": "English word definitions, phonetics, examples, synonyms.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "openlibrary-search",
+      "service": "Open Library search",
+      "category": "reference",
+      "base_url": "https://openlibrary.org",
+      "endpoint": "GET /search.json?q={query}",
+      "auth": "none",
+      "example": "python",
+      "description": "Book metadata search from the Internet Archive Open Library.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "stackexchange",
+      "service": "StackExchange API",
+      "category": "reference",
+      "base_url": "https://api.stackexchange.com",
+      "endpoint": "GET /2.3/questions?site={site}&pagesize={n}",
+      "auth": "none",
+      "example": "site=stackoverflow",
+      "description": "Questions, answers, search across SE sites. Keyless quota per IP; responses gzip.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
       "id": "urban-dictionary-define",
       "service": "Urban Dictionary",
       "category": "reference",
@@ -1330,6 +2152,46 @@
         "date": "2026-12-27",
         "http": 200,
         "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "crossref-works",
+      "service": "Crossref works",
+      "category": "science",
+      "base_url": "https://api.crossref.org",
+      "endpoint": "GET /works?query={query}",
+      "auth": "none",
+      "example": "python",
+      "description": "DOI metadata for scholarly works. Use the polite pool with a mailto param when possible.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "pubmed-eutils",
+      "service": "NCBI E-utilities (PubMed)",
+      "category": "science",
+      "base_url": "https://eutils.ncbi.nlm.nih.gov",
+      "endpoint": "GET /entrez/eutils/esearch.fcgi?db=pubmed&term={term}&retmode=json",
+      "auth": "none",
+      "example": "cancer",
+      "description": "Search PubMed IDs; esummary/efetch for details. Keyless <=3 req/s, include tool/email for higher courtesy.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=UTF-8"
       },
       "source_url": "live probe 2026-12-27"
     },
@@ -1599,6 +2461,46 @@
       "source_url": "https://www.nodeloc.com/t/99035"
     },
     {
+      "id": "randomuser-me",
+      "service": "Random User Generator",
+      "category": "test data",
+      "base_url": "https://randomuser.me",
+      "endpoint": "GET /api/",
+      "auth": "none",
+      "example": "-",
+      "description": "Generated fake user profiles for testing.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "timeapi-io",
+      "service": "timeapi.io",
+      "category": "time",
+      "base_url": "https://timeapi.io",
+      "endpoint": "GET /api/Time/current/zone?timeZone={zone}",
+      "auth": "none",
+      "example": "Asia/Kolkata",
+      "description": "Current time in a timezone.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
       "id": "libretranslate",
       "service": "LibreTranslate (libretranslate.de)",
       "category": "translate",
@@ -1732,6 +2634,66 @@
       },
       "source_language": "en",
       "source_url": "https://open-meteo.com"
+    },
+    {
+      "id": "open-meteo-air-quality",
+      "service": "Open-Meteo air quality",
+      "category": "weather",
+      "base_url": "https://air-quality-api.open-meteo.com",
+      "endpoint": "GET /v1/air-quality?latitude={lat}&longitude={lon}&current=pm2_5",
+      "auth": "none",
+      "example": "pm2_5",
+      "description": "Current and forecast air quality (PM2.5, PM10, ozone, etc.).",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "open-meteo-archive",
+      "service": "Open-Meteo historical archive",
+      "category": "weather",
+      "base_url": "https://archive-api.open-meteo.com",
+      "endpoint": "GET /v1/archive?latitude={lat}&longitude={lon}&start_date={d1}&end_date={d2}&daily=temperature_2m_max",
+      "auth": "none",
+      "example": "daily max temp",
+      "description": "Historical reanalysis weather data.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "sunrise-sunset",
+      "service": "Sunrise-Sunset API",
+      "category": "weather",
+      "base_url": "https://api.sunrise-sunset.org",
+      "endpoint": "GET /json?lat={lat}&lng={lng}",
+      "auth": "none",
+      "example": "19.07, 72.87",
+      "description": "Sunrise, sunset, solar noon and day length for coordinates.",
+      "tested": "200 verified 2026-12-27",
+      "verified": "2026-12-27",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-27",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-27"
     },
     {
       "id": "wttr-in",
