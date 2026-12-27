@@ -1,42 +1,60 @@
 # archive
 
-Unfiltered archive of every API directory entry collected from 5 independent sources.
-Built 2026-12-27.
+Index of **unofficial data endpoints** — scraped, internal, or undocumented endpoints that need no official API key.
 
-## Totals
+Out of scope: official documented public APIs (Open-Meteo, GitHub, public-apis directories, etc.). If it has a public developer portal and a documented keyless API, it does not belong here.
 
-| Source | Entries | Raw snapshot | Readable index |
-|---|---:|---|---|
-| [public-apis/public-apis](https://github.com/public-apis/public-apis) | 2,849 | `catalog/sources/public-apis-all.json` | [`by-source/public-apis.md`](by-source/public-apis.md) |
-| [public-api-lists/public-api-lists](https://github.com/public-api-lists/public-api-lists) | 127 | `catalog/sources/public-api-lists.json` | [`by-source/public-api-lists.md`](by-source/public-api-lists.md) |
-| [n0shake/Public-APIs](https://github.com/n0shake/Public-APIs) | 481 | `catalog/sources/n0shake-public-apis.json` | [`by-source/n0shake-public-apis.md`](by-source/n0shake-public-apis.md) |
-| [APIs.guru openapi-directory](https://github.com/APIs-guru/openapi-directory) | 2,529 | `catalog/sources/apisguru-openapi.json` | [`by-source/apisguru-openapi.md`](by-source/apisguru-openapi.md) |
-| keyless-apis local snapshot | 79 | `catalog/sources/keyless-apis.json` | [`by-source/keyless-apis.md`](by-source/keyless-apis.md) |
+## Files
 
-## Merged archive
-
-- [`all-apis.json`](all-apis.json) — 5,872 unique entries across all sources, with `sources`, `host`, `auth`, `https`, `category`, `description`, plus per-source extras (`swagger_url`, `endpoint`, `access`, …)
-- [`all-apis.csv`](all-apis.csv) — spreadsheet-friendly flat view of the same rows
-- [`query.py`](query.py) — search the archive locally:
-
-```bash
-python3 archive/query.py weather --limit 20
-python3 archive/query.py --auth No --category Finance --limit 20
-python3 archive/query.py --source APIs.guru --json
-```
-
-Dedupe key is `(host, name, endpoint)`, so the same API listed by multiple sources is merged and all sources are kept in `sources`.
+- [`unofficial-endpoints.json`](unofficial-endpoints.json) — source of truth, 15 entries
+- [`unofficial-endpoints.csv`](unofficial-endpoints.csv) — spreadsheet-friendly flat view
+- [`by-category/*.md`](by-category/) — category indexes
+- [`validate.py`](validate.py) — schema and link check for the archive
 
 ## Coverage
 
-- Includes **all auth types**, not just keyless: `No`, `apiKey`, `OAuth`, `X-Mashape-Key`, `User-Agent`, unknown, paid and open-source.
-- `catalog/noauth-https.json` remains the filtered keyless+HTTPS index.
-- Runnable live-tested clients live under `endpoints/`.
+| Category | Entries |
+|---|---:|
+| finance | 5 |
+| media | 3 |
+| rail | 2 |
+| ecommerce | 1 |
+| reference | 1 |
+| search | 1 |
+| translate | 1 |
+| utilities | 1 |
 
-## Rebuild
+15 endpoints total; 13 have runnable clients under `endpoints/` (two are scrape-only HTML entries waiting for a parser).
 
-```bash
-python3 catalog/refresh.py
+## Entry schema
+
+```json
+{
+  "id": "railmitra-pnr-status",
+  "service": "RailMitra",
+  "category": "rail",
+  "kind": "html-scrape | internal-json-api | signalr-websocket | internal-text-endpoint",
+  "method": "GET | POST | WS",
+  "url": "https://example.com/path?param={param}",
+  "auth": "none",
+  "format": "json | html | text | signalr-json",
+  "description": "what it answers",
+  "params": {"param": "meaning"},
+  "notes": "how it was found, quirks, limits",
+  "client": "endpoints/<category>/<slug>/<file> or null",
+  "verified": "YYYY-MM-DD",
+  "status": "live | stale | dead"
+}
 ```
 
-The `keyless-apis` snapshot is local/static and preserved between refreshes.
+## Rules
+
+- No API keys, no private account tokens, no real user data in entries or fixtures.
+- Every entry must be verified live on the date recorded in `verified`; update or mark `stale` when it breaks.
+- Unofficial endpoints are third-party and can change without notice. Clients live in standalone directories and fail loudly when the shape changes.
+
+## Validate
+
+```bash
+python3 archive/validate.py
+```

@@ -1,0 +1,292 @@
+{
+  "description": "Archive of unofficial data endpoints: scraped, internal, or undocumented endpoints that require no official API key.",
+  "scope": "Unofficial / reverse-engineered / internal endpoints only. Official documented public APIs are out of scope.",
+  "built": "2026-12-27",
+  "count": 15,
+  "endpoints": [
+    {
+      "id": "railmitra-pnr-status",
+      "service": "RailMitra",
+      "category": "rail",
+      "kind": "html-scrape",
+      "method": "GET",
+      "url": "https://www.railmitra.com/pnr-status?pnr={pnr}",
+      "auth": "none",
+      "format": "html",
+      "description": "PNR status page with train, route, chart status and passenger booking/current status.",
+      "params": {
+        "pnr": "10-digit PNR"
+      },
+      "notes": "Server-rendered HTML; parse pnr-result-section. Third-party site, not IRCTC. Real PNR output is personal data; use placeholders in tests.",
+      "client": "endpoints/rail/pnr-status/railmitra.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "erail-seat-availability",
+      "service": "eRail.in",
+      "category": "rail",
+      "kind": "signalr-websocket",
+      "method": "WS",
+      "url": "wss://signalr2.eall.in/hubs/scraping?role=requester&version=15&client={client}",
+      "auth": "none",
+      "format": "signalr-json",
+      "description": "Seat and Tatkal availability by train, stations, date, class and quota.",
+      "params": {
+        "train": "train number",
+        "from": "source station code",
+        "to": "destination station code",
+        "date": "dd-Mon-yyyy",
+        "cls": "3A",
+        "quota": "GN"
+      },
+      "notes": "Send SignalR handshake then invoke RequestData with ['Seats', JSON]. Hub occasionally drops connections; client retries.",
+      "client": "endpoints/rail/seat-availability/erail.mjs",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "tradingview-scanner",
+      "service": "TradingView",
+      "category": "finance",
+      "kind": "internal-json-api",
+      "method": "POST",
+      "url": "https://scanner.tradingview.com/{market}/scan",
+      "auth": "none",
+      "format": "json",
+      "description": "Screener backend: batch quote/scan columns for tickers across markets.",
+      "params": {
+        "market": "india | america | ...",
+        "symbols.tickers": [
+          "NSE:INFY"
+        ],
+        "columns": [
+          "close",
+          "change",
+          "volume"
+        ]
+      },
+      "notes": "Undocumented screener endpoint used by the web app. POST JSON body; returns totalCount and data[{s,d[]}].",
+      "client": "endpoints/finance/tradingview-scan/tradingview.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "groww-live-price",
+      "service": "Groww",
+      "category": "finance",
+      "kind": "internal-json-api",
+      "method": "GET",
+      "url": "https://groww.in/v1/api/stocks_data/v1/tr_live_prices/exchange/{exchange}/segment/{segment}/{symbol}/latest",
+      "auth": "none",
+      "format": "json",
+      "description": "Live stock quote (ltp, day change, OHLC, volume, VWAP) for an exchange/segment/symbol.",
+      "params": {
+        "exchange": "NSE or BSE",
+        "segment": "CASH, FNO, ...",
+        "symbol": "INFY"
+      },
+      "notes": "Internal stocks_data API used by Groww web. No cookies needed from tested IP.",
+      "client": "endpoints/finance/groww-quote/groww.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "tickertape-search",
+      "service": "Tickertape",
+      "category": "finance",
+      "kind": "internal-json-api",
+      "method": "GET",
+      "url": "https://api.tickertape.in/search?text={query}",
+      "auth": "none",
+      "format": "json",
+      "description": "Stock/ETF search by name or ticker with match metadata and quote.",
+      "params": {
+        "query": "infy"
+      },
+      "notes": "Internal search backend; response data.stocks[].",
+      "client": "endpoints/finance/tickertape-search/tickertape.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "coinmarketcap-listing",
+      "service": "CoinMarketCap",
+      "category": "finance",
+      "kind": "internal-json-api",
+      "method": "GET",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/listing?limit={limit}",
+      "auth": "none",
+      "format": "json",
+      "description": "Top cryptocurrency listing with rank, supply and quotes from CoinMarketCap's data-api.",
+      "params": {
+        "limit": "number of coins"
+      },
+      "notes": "data-api/v3 web backend, separate from the keyed official CoinMarketCap API.",
+      "client": "endpoints/finance/coinmarketcap-listing/coinmarketcap.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "nse-all-indices",
+      "service": "NSE India",
+      "category": "finance",
+      "kind": "internal-json-api",
+      "method": "GET",
+      "url": "https://www.nseindia.com/api/allIndices",
+      "auth": "none",
+      "format": "json",
+      "description": "Snapshot of all NSE indices: NIFTY 50, BANK, sectoral indices, open/high/low and changes.",
+      "params": {},
+      "notes": "Browser-session endpoint behind Akamai; some IPs get 403. Send browser UA; may need cookies in stricter sessions.",
+      "client": "endpoints/finance/nse-all-indices/nseindices.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "google-translate-clients5",
+      "service": "Google Translate",
+      "category": "translate",
+      "kind": "internal-json-api",
+      "method": "GET",
+      "url": "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl={source}&tl={target}&q={text}",
+      "auth": "none",
+      "format": "json",
+      "description": "Translate text and detect source language via Google's dictionary extension endpoint.",
+      "params": {
+        "source": "auto or language code",
+        "target": "language code",
+        "text": "text to translate"
+      },
+      "notes": "Undocumented endpoint. The older translate.googleapis.com gtx route often returns 429 from shared IPs; clients5 worked.",
+      "client": "endpoints/translate/google-translate/googletranslate.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "steam-appdetails",
+      "service": "Steam",
+      "category": "media",
+      "kind": "internal-json-api",
+      "method": "GET",
+      "url": "https://store.steampowered.com/api/appdetails?appids={appid}",
+      "auth": "none",
+      "format": "json",
+      "description": "Steam store metadata for an app id: name, type, price, description, developers.",
+      "params": {
+        "appid": "Steam app id"
+      },
+      "notes": "Used by Steam store pages; appids filter is required.",
+      "client": "endpoints/media/steam-appdetails/steam.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "imdb-suggestion",
+      "service": "IMDb",
+      "category": "media",
+      "kind": "internal-json-api",
+      "method": "GET",
+      "url": "https://v3.sg.media-imdb.com/suggestion/x/{query}.json",
+      "auth": "none",
+      "format": "json",
+      "description": "IMDb autocomplete/suggestion results for titles, people and companies.",
+      "params": {
+        "query": "title or name; spaces become underscores"
+      },
+      "notes": "Internal suggestion host used by imdb.com search box. Returns ids, titles, years, stars, poster URLs.",
+      "client": "endpoints/media/imdb-suggest/imdb.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "google-suggest",
+      "service": "Google",
+      "category": "search",
+      "kind": "internal-json-api",
+      "method": "GET",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&q={query}",
+      "auth": "none",
+      "format": "json",
+      "description": "Google autocomplete suggestions for a query prefix.",
+      "params": {
+        "query": "search prefix",
+        "client": "firefox"
+      },
+      "notes": "Unofficial suggest endpoint. Response is a JSON array served as text/javascript; client parses it as JSON.",
+      "client": "endpoints/search/google-suggest/googlesuggest.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "urban-dictionary-define",
+      "service": "Urban Dictionary",
+      "category": "reference",
+      "kind": "internal-json-api",
+      "method": "GET",
+      "url": "https://api.urbandictionary.com/v0/define?term={term}",
+      "auth": "none",
+      "format": "json",
+      "description": "Slang definitions, examples and votes for a term.",
+      "params": {
+        "term": "word or phrase"
+      },
+      "notes": "Undocumented v0 JSON endpoint used by the site's frontend.",
+      "client": "endpoints/reference/urban-dictionary/urbandictionary.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "cloudflare-trace",
+      "service": "Cloudflare",
+      "category": "utilities",
+      "kind": "internal-text-endpoint",
+      "method": "GET",
+      "url": "https://www.cloudflare.com/cdn-cgi/trace",
+      "auth": "none",
+      "format": "text",
+      "description": "Per-request edge trace: caller IP, location, colo, TLS/HTTP details.",
+      "params": {},
+      "notes": "Available on any Cloudflare-fronted domain as /cdn-cgi/trace; plain key=value lines. Also sees the prober's own IP.",
+      "client": "endpoints/utilities/cloudflare-trace/cftrace.py",
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "youtube-search-html",
+      "service": "YouTube",
+      "category": "media",
+      "kind": "html-scrape",
+      "method": "GET",
+      "url": "https://www.youtube.com/results?search_query={query}",
+      "auth": "none",
+      "format": "html",
+      "description": "Search results page; results are embedded in the ytInitialData JS object.",
+      "params": {
+        "query": "search terms"
+      },
+      "notes": "HTML scrape; parse ytInitialData. May show consent/anti-bot interstitials depending on IP and region.",
+      "client": null,
+      "verified": "2026-12-27",
+      "status": "live"
+    },
+    {
+      "id": "flipkart-search-html",
+      "service": "Flipkart",
+      "category": "ecommerce",
+      "kind": "html-scrape",
+      "method": "GET",
+      "url": "https://www.flipkart.com/search?q={query}",
+      "auth": "none",
+      "format": "html",
+      "description": "Flipkart search results page with product data embedded in script JSON.",
+      "params": {
+        "query": "product search terms"
+      },
+      "notes": "HTML scrape; product list is embedded in JSON script blocks. Heavy anti-bot/consent handling can appear.",
+      "client": null,
+      "verified": "2026-12-27",
+      "status": "live"
+    }
+  ]
+}
