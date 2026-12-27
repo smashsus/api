@@ -23,7 +23,7 @@ KEYLESS_REQUIRED = {
     "id", "service", "category", "base_url", "endpoint", "auth",
     "example", "description", "tested", "verified", "status",
 }
-KEYLESS_STATUSES = {"live", "rejected", "dead", "down", "catalog", "stale"}
+KEYLESS_STATUSES = {"live", "rejected", "dead", "down", "catalog", "stale", "degraded", "unverified"}
 ID_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
