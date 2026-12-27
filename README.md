@@ -37,13 +37,18 @@ endpoints/
 
 ## Archive
 
-[`archive/unofficial-endpoints.json`](archive/unofficial-endpoints.json) indexes 15 verified unofficial endpoints across 8 categories:
+Two registries live under [`archive/`](archive/):
 
-- 13 map to clients under `endpoints/`
-- 2 are scrape-only HTML entries (`youtube-search-html`, `flipkart-search-html`)
-- each entry records service, kind (`html-scrape`, `internal-json-api`, `signalr-websocket`, `internal-text-endpoint`), method, URL template, auth (`none`), format, params, notes, client path, verified date and status
+1. **`unofficial-endpoints.json`** — 15 verified scraped/internal endpoints across 8 categories:
+   - 13 map to clients under `endpoints/`; 2 are scrape-only HTML entries (`youtube-search-html`, `flipkart-search-html`)
+   - each entry records service, kind (`html-scrape`, `internal-json-api`, `signalr-websocket`, `internal-text-endpoint`), method, URL template, auth (`none`), format, params, notes, client path, verified date and status
 
-Run `python3 archive/validate.py` to check the registry.
+2. **`keyless-apis.json` / `.csv`** — 28-row keyless API snapshot:
+   - 18 live keyless endpoints (llm 7, image 3, tts 2, search 2, translate 1, scrape 1, weather 1, knowledge 1), all re-checked live 2026-12-27
+   - 10 rejected / auth-required / catalog-only / dead / down entries kept with reasons (`tested` + `status`)
+   - includes upstream `base_url`, `endpoint`, `auth`, `example`, limits notes, and `live_check` results
+
+Run `python3 archive/validate.py` to check both registries.
 
 ## Rules
 

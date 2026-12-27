@@ -6,10 +6,11 @@ Out of scope: official documented public APIs (Open-Meteo, GitHub, public-apis d
 
 ## Files
 
-- [`unofficial-endpoints.json`](unofficial-endpoints.json) — source of truth, 15 entries
+- [`unofficial-endpoints.json`](unofficial-endpoints.json) — scraped/internal endpoints, 15 entries
 - [`unofficial-endpoints.csv`](unofficial-endpoints.csv) — spreadsheet-friendly flat view
 - [`by-category/*.md`](by-category/) — category indexes
-- [`validate.py`](validate.py) — schema and link check for the archive
+- [`keyless-apis.json`](keyless-apis.json) / [`keyless-apis.csv`](keyless-apis.csv) — keyless API snapshot (28 rows: 18 live, 10 rejected/dead/catalog-only; all 18 live entries re-checked 2026-12-27)
+- [`validate.py`](validate.py) — schema and link check for both registries
 
 ## Coverage
 
@@ -25,6 +26,24 @@ Out of scope: official documented public APIs (Open-Meteo, GitHub, public-apis d
 | utilities | 1 |
 
 15 endpoints total; 13 have runnable clients under `endpoints/` (two are scrape-only HTML entries waiting for a parser).
+
+## Keyless registry
+
+`keyless-apis.json` holds the keyless AI/search/media/utility snapshot from `keyless-apis.csv` (snapshot 2026-12-19):
+
+| Category | Rows | Live | Notes |
+|---|---:|---:|---|
+| llm | 7 | 7 | Pollinations, Kilo, OVHcloud, AI Horde, LLM7, Free.ai, BlockRun |
+| image | 3 | 3 | Pollinations Image, DiceBear, QR Server |
+| tts | 2 | 2 | Google Translate TTS (unofficial), StreamElements |
+| search | 2 | 2 | DuckDuckGo Instant Answer, HN Algolia |
+| translate | 1 | 1 | MyMemory |
+| scrape | 1 | 1 | Jina Reader |
+| weather | 1 | 1 | Open-Meteo |
+| knowledge | 1 | 1 | Wikipedia REST summary |
+| other | 10 | 0 | rejected / auth required / dead / down / catalog-only |
+
+Each entry keeps `base_url`, `endpoint`, `auth`, `example`, `description`, original `tested` note, normalized `status`, and `live_check` (`date`, `http`, `content_type`) where re-probed.
 
 ## Entry schema
 
