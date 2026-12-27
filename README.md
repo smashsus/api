@@ -1,14 +1,16 @@
 # api
 
-Small, dependency-free clients for public REST / JSON endpoints, grouped by category, plus a catalog of keyless HTTPS APIs.
+Small, dependency-free clients for public REST / JSON endpoints, grouped by category, plus a multi-source catalog of public APIs.
 
 ## Layout
 
 ```
-catalog/                 # 1,363 no-auth HTTPS APIs from public-apis (index)
+catalog/                 # merged catalog + per-source snapshots (see catalog/README.md)
 endpoints/
-├── animals/             # cat-fact, dog-image, random-fox
+├── ai/                  # pollinations-models, llm7-models, ai-horde-models
+├── animals/             # cat-fact, dog-image, random-fox, cat-as-a-service, http-dog, random-dog, random-duck, dog-api-breeds, meow-facts
 ├── books/               # open-library-search, open-library-isbn
+├── calendar/            # on-this-day, open-holidays
 ├── data/                # wikipedia-summary, worldbank-country, httpbin, jsonplaceholder
 ├── development/         # dictionary, github-user, stackexchange-search
 ├── entertainment/       # open-trivia-db, pokemon, rick-and-morty, tvmaze-search, joke-api
@@ -16,9 +18,11 @@ endpoints/
 ├── food/                # meal-db-random, cocktail-db-search, open-food-facts
 ├── fun/                 # advice-slip, useless-facts, bored-api
 ├── geocoding/           # zippopotam, ipwho
+├── health/              # icd10-codes
 ├── jobs/                # remotive
 ├── music/               # itunes-search
 ├── news/                # hacker-news
+├── openapi/             # apis-guru
 ├── personality/         # agify, genderize, nationalize
 ├── rail/                # pnr-status, seat-availability
 ├── science/             # usgs-earthquakes, sunrise-sunset
@@ -31,8 +35,10 @@ endpoints/
 
 | Category | Clients | README |
 |---|---:|---|
-| [`animals/`](endpoints/animals/) | 3 | cat facts, dog images, fox images |
+| [`ai/`](endpoints/ai/) | 3 | Pollinations, LLM7, AI Horde model catalogs |
+| [`animals/`](endpoints/animals/) | 9 | cat facts, dog/fox/duck images, HTTP Dog, Meow Facts, Dog API breeds |
 | [`books/`](endpoints/books/) | 2 | Open Library search and ISBN lookup |
+| [`calendar/`](endpoints/calendar/) | 2 | On This Day events, OpenHolidays countries |
 | [`data/`](endpoints/data/) | 4 | Wikipedia, World Bank, HTTP echo, placeholder posts |
 | [`development/`](endpoints/development/) | 3 | dictionary, GitHub user, Stack Exchange |
 | [`entertainment/`](endpoints/entertainment/) | 5 | trivia, Pokémon, Rick and Morty, TVmaze, jokes |
@@ -40,9 +46,11 @@ endpoints/
 | [`food/`](endpoints/food/) | 3 | TheMealDB, TheCocktailDB, Open Food Facts |
 | [`fun/`](endpoints/fun/) | 3 | advice, useless facts, activities |
 | [`geocoding/`](endpoints/geocoding/) | 2 | postal codes, IP geolocation |
+| [`health/`](endpoints/health/) | 1 | ICD-10-CM code search |
 | [`jobs/`](endpoints/jobs/) | 1 | Remotive remote jobs |
 | [`music/`](endpoints/music/) | 1 | iTunes song search |
 | [`news/`](endpoints/news/) | 1 | Hacker News top stories |
+| [`openapi/`](endpoints/openapi/) | 1 | APIs.guru directory search |
 | [`personality/`](endpoints/personality/) | 3 | Agify, Genderize, Nationalize |
 | [`rail/`](endpoints/rail/) | 2 | PNR status, seat availability |
 | [`science/`](endpoints/science/) | 2 | USGS earthquakes, sunrise/sunset |
@@ -50,11 +58,21 @@ endpoints/
 | [`transport/`](endpoints/transport/) | 1 | Swiss public transport stops |
 | [`weather/`](endpoints/weather/) | 2 | Open-Meteo, wttr.in |
 
-43 clients total; every client under `endpoints/` is standalone and was exercised against its live endpoint on 2026-12-27.
+56 clients total; every client under `endpoints/` is standalone and was exercised against its live endpoint on 2026-12-27.
 
 ## Catalog
 
-[`catalog/`](catalog/) indexes 1,363 public APIs that advertise `Auth = No` and `HTTPS = Yes`, exported from [public-apis](https://github.com/public-apis/public-apis) to JSON and CSV. Refresh it with `python3 catalog/refresh.py`.
+[`catalog/`](catalog/) aggregates **five independent sources**, not one list:
+
+| Source | Snapshot | Notes |
+|---|---:|---|
+| [public-apis/public-apis](https://github.com/public-apis/public-apis) | 1,360 | auth=No, HTTPS=Yes rows |
+| [public-api-lists/public-api-lists](https://github.com/public-api-lists/public-api-lists) | 127 (72 no-auth+HTTPS) | auth + HTTPS annotations |
+| [n0shake/Public-APIs](https://github.com/n0shake/Public-APIs) | 481 | open-source / paid / unknown, no auth column |
+| [APIs.guru openapi-directory](https://github.com/APIs-guru/openapi-directory) | 2,529 | OpenAPI spec metadata, all auth kinds |
+| local keyless-apis snapshot | 79 | keyless AI/search/utility endpoints |
+
+Merged `catalog/noauth-https.json` / `.csv`: **1,396** unique entries (72 public-api-lists rows, 36 also in public-apis). Each row carries a `sources` list. Refresh network sources with `python3 catalog/refresh.py`.
 
 ## Rules
 
