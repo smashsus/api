@@ -43,11 +43,11 @@ Two registries live under [`archive/`](archive/):
    - 13 map to clients under `endpoints/`; 2 are scrape-only HTML entries (`youtube-search-html`, `flipkart-search-html`)
    - each entry records service, kind (`html-scrape`, `internal-json-api`, `signalr-websocket`, `internal-text-endpoint`), method, URL template, auth (`none`), format, params, notes, client path, verified date and status
 
-2. **`keyless-apis.json` / `.csv`** — tagged keyless registry, 211 entries:
-   - **143 live** entries across `api_class`: `official-public` 74, `unofficial-service` 23, `html-scrape` 16, `mcp` 16, `internal-undocumented` 14 — all probed 2026-12-27
-   - **internal/shadow APIs**: BSE scrip data, CoinMarketCap global metrics + detail, Tickertape stock search, Steam store search, IMDb suggestion, Swiggy dapi, Zomato webroutes, Amazon completion, Bing/DDG autosuggest, Urban Dictionary, Google Translate TTS
-   - **scraper targets**: Amazon, Myntra, BigBasket, OLX, MagicBricks, Justdial, Letterboxd, GitHub Trending, HN, Wikipedia HTML, old.reddit, Ola + scrape-to-markdown services
-   - 68 non-live entries kept with reasons (rejected 52, dead 8, unverified 3, down 3, degraded 1, catalog-only 1)
+2. **`keyless-apis.json` / `.csv`** — tagged keyless registry, 290 entries:
+   - **198 live** entries across `api_class`: `official-public` 101, `html-scrape` 38, `unofficial-service` 23, `internal-undocumented` 20, `mcp` 16 — probed 2026-12-27/28
+   - **internal/shadow APIs**: BSE scrip data, CNBC quotes, NSE market status/top gainers/corporate announcements, CoinMarketCap global metrics + detail, Tickertape stock search, Steam storesearch, IMDb suggestion, Swiggy dapi, Zomato webroutes, JioSaavn autocomplete + search, Amazon completion, Bing/DDG autosuggest, Urban Dictionary, Google Translate TTS
+   - **scraper targets**: Amazon, Flipkart, Myntra, Ajio, Nykaa, Croma, Tata CLiQ, Decathlon, Best Buy, BigBasket, OLX, MagicBricks, Justdial, Naukri, Foundit, AmbitionBox, Rotten Tomatoes, Metacritic, MyAnimeList, Letterboxd, Finviz, stock pages, GitHub Trending, HN, Wikipedia HTML, old.reddit, RedBus, Quikr, Domino's — plus scrape-to-markdown services
+   - 92 non-live entries kept with reasons (rejected 76, dead 8, unverified 3, down 3, degraded 1, catalog-only 1)
    - includes `api_class`, `base_url`, `endpoint`, `auth`, `example`, limits notes, `raw_status`, `source_url`, `live_check`
 
 Run `python3 archive/validate.py` to check both registries.

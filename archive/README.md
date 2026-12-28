@@ -9,7 +9,7 @@ Index of **unofficial data endpoints** — scraped, internal, or undocumented en
 - [`unofficial-endpoints.json`](unofficial-endpoints.json) — scraped/internal endpoints, 15 entries
 - [`unofficial-endpoints.csv`](unofficial-endpoints.csv) — spreadsheet-friendly flat view
 - [`by-category/*.md`](by-category/) — category indexes
-- [`keyless-apis.json`](keyless-apis.json) / [`keyless-apis.csv`](keyless-apis.csv) — merged keyless registry, 211 entries (143 live, 52 rejected, 8 dead, 3 unverified, 3 down, 1 degraded, 1 catalog-only); every live row re-probed 2026-12-27, tagged with `api_class`
+- [`keyless-apis.json`](keyless-apis.json) / [`keyless-apis.csv`](keyless-apis.csv) — merged keyless registry, 290 entries (198 live, 76 rejected, 8 dead, 3 unverified, 3 down, 1 degraded, 1 catalog-only); tagged with `api_class`, live rows probed 2026-12-27/28
 - [`validate.py`](validate.py) — schema and link check for both registries
 
 ## Coverage
@@ -29,14 +29,14 @@ Index of **unofficial data endpoints** — scraped, internal, or undocumented en
 
 ## Keyless registry
 
-`keyless-apis.json` merges three live probe batches on 2026-12-27 over the 2026-12-19 v1/v2 snapshots. **211 entries, 143 live, 5 `api_class` buckets.**
+`keyless-apis.json` merges four live probe batches over the 2026-12-19 v1/v2 snapshots (three on 2026-12-27, one on 2026-12-28). **290 entries, 198 live, 5 `api_class` buckets.**
 
 | `api_class` | Total | Live | What it is |
 |---|---:|---:|---|
-| `official-public` | 96 | 74 | Documented keyless public API (Open-Meteo, Wikipedia, GitHub, Binance, Coinbase, Kraken, PyPI, USGS, Wayback, Met.no, …) |
+| `official-public` | 129 | 101 | Documented keyless public API (Open-Meteo, Wikipedia, GitHub, Binance, Coinbase, Kraken, SEC EDGAR, npm, PyPI, USGS, Wayback, …) |
 | `unofficial-service` | 49 | 23 | Anonymous/unofficial service or gateway (free LLM lanes, search REST, classifiers, StreamElements TTS) |
-| `internal-undocumented` | 28 | 14 | Shadow/internal API used by a site's own frontend, no public docs |
-| `html-scrape` | 22 | 16 | Server-rendered HTML scraped instead of JSON |
+| `internal-undocumented` | 44 | 20 | Shadow/internal API used by a site's own frontend, no public docs |
+| `html-scrape` | 52 | 38 | Server-rendered HTML scraped instead of JSON |
 | `mcp` | 16 | 16 | Streamable-HTTP MCP servers (POST initialize handshake) |
 
 ### Internal / undocumented (shadow APIs)
@@ -78,6 +78,26 @@ Bot-challenged on 2026-12-27 (recorded rejected): IMDb search (202), DuckDuckGo 
 AniList GraphQL, Kitsu, OpenAlex, Europe PMC, arXiv, TVmaze, USGS earthquakes, RainViewer, MET Norway, ip-api, Wayback availability + CDX, Internet Archive search, Open-Meteo flood, YouTube/SoundCloud/Spotify/Vimeo/TikTok oEmbed, Coinbase spot, Kraken ticker.
 
 Rejected in the same batch: Bluesky public search (403), Google Books (429), Semantic Scholar (429), SpaceX (522), Jikan (timeout), Gutendex (timeout), MangaDex (HTML not JSON).
+
+### Batch 4 (probed 2026-12-28)
+
+**Internal / shadow APIs added live:**
+- `cnbc-quote` — `quote.cnbc.com/quote-html-webservice/restQuote/...&output=json` (CNBC internal quotes)
+- `nse-market-status` — `nseindia.com/api/marketStatus` (session cookies + Referer)
+- `nse-top-gainers` — `nseindia.com/api/live-analysis-variations?index=gainers` (session cookies + Referer)
+- `nse-corporate-announcements` — `nseindia.com/api/corporate-announcements?index=equities` (session cookies + Referer)
+- `jiosaavn-autocomplete` — `jiosaavn.com/api.php?__call=autocomplete.get&...` (JSON served as text/html)
+- `jiosaavn-search` — `jiosaavn.com/api.php?__call=search.getResults&...`
+
+Rejected internal: Groww all_indices (502), BSE IndexData (HTML), Flipkart search-suggestions (410), BigBasket listing-svc (403), ConfirmTkt schedule (404), IRCTC trainlist (200 empty body), Gaana apiv2 (404), Crunchyroll discover search (401), CoinMarketCap quotes/latest (404), Shopify `products.json` (429/403).
+
+**Scraper targets added live:** Bing search, Mojeek, Marginalia, Ajio, Nykaa, Croma, Tata CLiQ, Decathlon India, Best Buy, Naukri, Foundit, AmbitionBox, Rotten Tomatoes, Metacritic, MyAnimeList, Finviz, Groww / Moneycontrol / Tickertape stock pages, RedBus home, Quikr home, Domino's India home.
+
+Rejected scrape targets: Google Finance ("Verifying..." interstitial), Yahoo Search (500), Brave Search (429 captcha), Indeed India (403), Medium tag (connection reset), MakeMyTrip (timeout), BookMyShow (CF 403), eBay (403).
+
+**Official keyless added live:** SEC EDGAR submissions, Swiss transport opendata.ch, Transitous geocode, Zippopotam US, BBC News RSS, Indian Express RSS, Product Hunt Atom, GitHub releases Atom, Lemmy post list, Openverse images, OSV query, CIRCL CVE, NIST NVD, npm downloads, pypistats, GitHub repo search, iTunes Search, YouTube channel RSS, HN RSS, Lobsters RSS, Stack Overflow feeds, Wikimedia Commons API, Wikidata SPARQL, Open-Meteo marine, OpenSky states, DEV.to articles, MusicBrainz.
+
+Rejected: Mastodon public timeline (422 auth), Nager.Date (204), Open Food Facts (timeout), Reddit RSS (404), Zippopotam India (404), DB transport.rest (DNS), Shopify products.json (429/403).
 
 Each entry keeps `api_class`, `base_url`, `endpoint`, `auth`, `example`, `description`, `tested`, `status` (+ `raw_status`), `source_url`, and `live_check` (`date`, `http`, `content_type`). Live rows that rate-limit or WAF-block from a given IP keep `status: live` and record the exact `live_check.http`.
 

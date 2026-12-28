@@ -1,8 +1,8 @@
 {
   "description": "Keyless API registry: official public keyless APIs, internal/undocumented shadow APIs, unofficial anonymous services, MCP servers, and HTML scraper targets; plus rejected/dead entries.",
   "source": "keyless-apis-v2.csv (snapshot 2026-12-19) + keyless-apis.csv + live probes 2026-12-27",
-  "snapshot_date": "2026-12-27",
-  "count": 211,
+  "snapshot_date": "2026-12-28",
+  "count": 290,
   "apis": [
     {
       "id": "classifier-dev",
@@ -92,6 +92,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "nager-date",
+      "service": "Nager.Date holidays",
+      "category": "data",
+      "api_class": "official-public",
+      "base_url": "https://date.nager.at",
+      "endpoint": "GET /api/v3/PublicHolidays/{year}/{country}",
+      "auth": "none",
+      "example": "2026/IN",
+      "description": "Returned 204 No Content on probe (no holiday data for that route).",
+      "tested": "probe 204 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (204)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 204,
+        "content_type": ""
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "nationalize-io",
       "service": "Nationalize.io",
       "category": "data",
@@ -111,6 +132,27 @@
         "content_type": "application/json"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "openfoodfacts",
+      "service": "Open Food Facts",
+      "category": "data",
+      "api_class": "official-public",
+      "base_url": "https://world.openfoodfacts.org",
+      "endpoint": "GET /api/v2/product/{barcode}.json",
+      "auth": "none",
+      "example": "737628064502",
+      "description": "Probe timed out on both v2 product and CGI search endpoints.",
+      "tested": "probe 200 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (200)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "restcountries",
@@ -304,6 +346,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "cve-circl",
+      "service": "CIRCL CVE search",
+      "category": "dev",
+      "api_class": "official-public",
+      "base_url": "https://cve.circl.lu",
+      "endpoint": "GET /api/last",
+      "auth": "none",
+      "example": "-",
+      "description": "Latest CVE records from CIRCL.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "dockerhub-v2",
       "service": "Docker Hub registry API",
       "category": "dev",
@@ -323,6 +386,27 @@
         "content_type": "application/json"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "github-releases-atom",
+      "service": "GitHub releases Atom",
+      "category": "dev",
+      "api_class": "official-public",
+      "base_url": "https://github.com",
+      "endpoint": "GET /{owner}/{repo}/releases.atom",
+      "auth": "none",
+      "example": "python/cpython",
+      "description": "Release feed for a repository.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/atom+xml; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "github-rest",
@@ -346,6 +430,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "github-search-repos",
+      "service": "GitHub repository search",
+      "category": "dev",
+      "api_class": "official-public",
+      "base_url": "https://api.github.com",
+      "endpoint": "GET /search/repositories?q={q}",
+      "auth": "none",
+      "example": "python",
+      "description": "Repository search; keyless 10 req/min.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "github-trending-html",
       "service": "GitHub Trending",
       "category": "dev",
@@ -365,6 +470,27 @@
         "content_type": "text/html; charset=utf-8"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "npm-downloads",
+      "service": "npm downloads API",
+      "category": "dev",
+      "api_class": "official-public",
+      "base_url": "https://api.npmjs.org",
+      "endpoint": "GET /downloads/point/last-week/{package}",
+      "auth": "none",
+      "example": "express",
+      "description": "Download counts for an npm package.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "npm-registry",
@@ -409,6 +535,48 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "nvd-cve",
+      "service": "NIST NVD CVE API",
+      "category": "dev",
+      "api_class": "official-public",
+      "base_url": "https://services.nvd.nist.gov",
+      "endpoint": "GET /rest/json/cves/2.0?resultsPerPage={n}",
+      "auth": "none",
+      "example": "1",
+      "description": "NVD CVE feed; keyless but rate-limited (5 req/30s; key raises limits).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "osv-query",
+      "service": "OSV vulnerability query",
+      "category": "dev",
+      "api_class": "official-public",
+      "base_url": "https://api.osv.dev",
+      "endpoint": "POST /v1/query",
+      "auth": "none",
+      "example": "{package:{name,ecosystem}}",
+      "description": "Open Source Vulnerabilities lookup for a package/version.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "pypi-json",
       "service": "PyPI JSON API",
       "category": "dev",
@@ -428,6 +596,48 @@
         "content_type": "application/json"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "pypistats",
+      "service": "pypistats.org",
+      "category": "dev",
+      "api_class": "official-public",
+      "base_url": "https://pypistats.org",
+      "endpoint": "GET /api/packages/{package}/recent",
+      "auth": "none",
+      "example": "requests",
+      "description": "Recent PyPI download counts.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "ajio-search-html",
+      "service": "Ajio search",
+      "category": "ecommerce",
+      "api_class": "html-scrape",
+      "base_url": "https://www.ajio.com",
+      "endpoint": "GET /search/?text={q}",
+      "auth": "none",
+      "example": "shoes",
+      "description": "HTML search results.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "amazon-search-html",
@@ -451,6 +661,48 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "bestbuy-search-html",
+      "service": "Best Buy search",
+      "category": "ecommerce",
+      "api_class": "html-scrape",
+      "base_url": "https://www.bestbuy.com",
+      "endpoint": "GET /site/searchpage.jsp?st={q}",
+      "auth": "none",
+      "example": "phone",
+      "description": "HTML search results.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "bigbasket-listing-api",
+      "service": "BigBasket listing API",
+      "category": "ecommerce",
+      "api_class": "internal-undocumented",
+      "base_url": "https://www.bigbasket.com",
+      "endpoint": "GET /listing-svc/v2/products?type=ps&slug={slug}",
+      "auth": "none",
+      "example": "milk",
+      "description": "BigBasket internal listing service; returned 403 Access Denied.",
+      "tested": "probe 403 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (403)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 403,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "bigbasket-search-html",
       "service": "BigBasket search",
       "category": "ecommerce",
@@ -470,6 +722,90 @@
         "content_type": "text/html; charset=utf-8"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "croma-search-html",
+      "service": "Croma search",
+      "category": "ecommerce",
+      "api_class": "html-scrape",
+      "base_url": "https://www.croma.com",
+      "endpoint": "GET /searchB?q={q}",
+      "auth": "none",
+      "example": "phone",
+      "description": "HTML electronics search results.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "decathlon-search-html",
+      "service": "Decathlon India search",
+      "category": "ecommerce",
+      "api_class": "html-scrape",
+      "base_url": "https://www.decathlon.in",
+      "endpoint": "GET /search?query={q}",
+      "auth": "none",
+      "example": "shoes",
+      "description": "HTML search results.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "ebay-search-html",
+      "service": "eBay search",
+      "category": "ecommerce",
+      "api_class": "html-scrape",
+      "base_url": "https://www.ebay.com",
+      "endpoint": "GET /sch/i.html?_nkw={q}",
+      "auth": "none",
+      "example": "phone",
+      "description": "Returned 403 on probe.",
+      "tested": "probe 403 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (403)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 403,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "flipkart-search-suggestions",
+      "service": "Flipkart search suggestions",
+      "category": "ecommerce",
+      "api_class": "internal-undocumented",
+      "base_url": "https://www.flipkart.com",
+      "endpoint": "GET /api/3/search-suggestions?query={q}",
+      "auth": "none",
+      "example": "phone",
+      "description": "Flipkart internal suggestions API; returned 410 Gone.",
+      "tested": "probe 410 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (410)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 410,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "myntra-gateway",
@@ -514,6 +850,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "nykaa-search-html",
+      "service": "Nykaa search",
+      "category": "ecommerce",
+      "api_class": "html-scrape",
+      "base_url": "https://www.nykaa.com",
+      "endpoint": "GET /search/result/?q={q}",
+      "auth": "none",
+      "example": "lipstick",
+      "description": "HTML search results (Next.js payload).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "olx-search-html",
       "service": "OLX India search",
       "category": "ecommerce",
@@ -533,6 +890,69 @@
         "content_type": "text/html; charset=utf-8"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "quikr-home-html",
+      "service": "Quikr home",
+      "category": "ecommerce",
+      "api_class": "html-scrape",
+      "base_url": "https://www.quikr.com",
+      "endpoint": "GET /",
+      "auth": "none",
+      "example": "-",
+      "description": "HTML classifieds home.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "shopify-products-json",
+      "service": "Shopify products.json",
+      "category": "ecommerce",
+      "api_class": "internal-undocumented",
+      "base_url": "https://www.allbirds.com",
+      "endpoint": "GET /products.json?limit={n}",
+      "auth": "none",
+      "example": "1",
+      "description": "Shopify storefront products.json; probe hit local_rate_limited (429) / 403 on second store.",
+      "tested": "probe 429 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (429)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 429,
+        "content_type": "text/plain"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "tatacliq-search-html",
+      "service": "Tata CLiQ search",
+      "category": "ecommerce",
+      "api_class": "html-scrape",
+      "base_url": "https://www.tatacliq.com",
+      "endpoint": "GET /search/?searchCategory=all&text={q}",
+      "auth": "none",
+      "example": "shoes",
+      "description": "HTML search results (JS-heavy).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "ovhcloud-embeddings",
@@ -578,6 +998,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "bse-index-data",
+      "service": "BSE index data",
+      "category": "finance",
+      "api_class": "internal-undocumented",
+      "base_url": "https://api.bseindia.com",
+      "endpoint": "GET /BseIndiaAPI/api/IndexData/w?index={id}",
+      "auth": "none",
+      "example": "1",
+      "description": "BSE internal API; probe returned HTML instead of JSON.",
+      "tested": "probe 200 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (200)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "bse-scrip-data",
       "service": "BSE India scrip data",
       "category": "finance",
@@ -597,6 +1038,27 @@
         "content_type": "application/json; charset=utf-8"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "cnbc-quote",
+      "service": "CNBC quote JSON",
+      "category": "finance",
+      "api_class": "internal-undocumented",
+      "base_url": "https://quote.cnbc.com",
+      "endpoint": "GET /quote-html-webservice/restQuote/symbolType/symbol?symbols={sym}&requestMethod=itv&noform=1&partnerId=2&output=json",
+      "auth": "none",
+      "example": "AAPL",
+      "description": "CNBC internal quote webservice; FormattedQuote with price, volume, 52-week range, fundamentals.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "coinbase-spot",
@@ -683,6 +1145,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "coinmarketcap-quotes-latest",
+      "service": "CoinMarketCap quotes latest",
+      "category": "finance",
+      "api_class": "internal-undocumented",
+      "base_url": "https://api.coinmarketcap.com",
+      "endpoint": "GET /data-api/v3/cryptocurrency/quotes/latest?slug={slug}",
+      "auth": "none",
+      "example": "bitcoin",
+      "description": "CoinMarketCap data-api quotes route; probe returned 404.",
+      "tested": "probe 404 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (404)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 404,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "dexscreener-search",
       "service": "DexScreener search",
       "category": "finance",
@@ -723,6 +1206,27 @@
         "content_type": "text/html"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "finviz-quote-html",
+      "service": "Finviz quote",
+      "category": "finance",
+      "api_class": "html-scrape",
+      "base_url": "https://finviz.com",
+      "endpoint": "GET /quote.ashx?t={ticker}",
+      "auth": "none",
+      "example": "AAPL",
+      "description": "HTML stock quote + fundamentals table.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "frankfurter-rates",
@@ -767,6 +1271,48 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "google-finance-html",
+      "service": "Google Finance",
+      "category": "finance",
+      "api_class": "html-scrape",
+      "base_url": "https://www.google.com",
+      "endpoint": "GET /finance/quote/{sym}",
+      "auth": "none",
+      "example": "INFY:NSE",
+      "description": "Returned a bot 'Verifying...' interstitial on probe.",
+      "tested": "probe 200 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (200)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "groww-all-indices",
+      "service": "Groww all indices",
+      "category": "finance",
+      "api_class": "internal-undocumented",
+      "base_url": "https://groww.in",
+      "endpoint": "GET /v1/api/stocks_data/v1/all_indices",
+      "auth": "none",
+      "example": "-",
+      "description": "Groww internal indices endpoint; returned 502 Cloudflare error on probe.",
+      "tested": "probe 502 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (502)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 502,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "groww-global-search",
       "service": "Groww global search",
       "category": "finance",
@@ -786,6 +1332,27 @@
         "content_type": "application/json"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "groww-stock-page-html",
+      "service": "Groww stock page",
+      "category": "finance",
+      "api_class": "html-scrape",
+      "base_url": "https://groww.in",
+      "endpoint": "GET /stocks/{slug}",
+      "auth": "none",
+      "example": "infosys-ltd",
+      "description": "HTML stock page with embedded Next.js data.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "kraken-ticker",
@@ -830,6 +1397,90 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "moneycontrol-stock-page-html",
+      "service": "Moneycontrol stock page",
+      "category": "finance",
+      "api_class": "html-scrape",
+      "base_url": "https://www.moneycontrol.com",
+      "endpoint": "GET /india/stockpricequote/{sector}/{company}/{symbol}",
+      "auth": "none",
+      "example": "INFY",
+      "description": "HTML quote page with embedded data.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "nse-corporate-announcements",
+      "service": "NSE corporate announcements",
+      "category": "finance",
+      "api_class": "internal-undocumented",
+      "base_url": "https://www.nseindia.com",
+      "endpoint": "GET /api/corporate-announcements?index=equities",
+      "auth": "none",
+      "example": "-",
+      "description": "NSE internal API: latest corporate announcements/filings. Session cookies + Referer required.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "nse-market-status",
+      "service": "NSE market status",
+      "category": "finance",
+      "api_class": "internal-undocumented",
+      "base_url": "https://www.nseindia.com",
+      "endpoint": "GET /api/marketStatus",
+      "auth": "none",
+      "example": "-",
+      "description": "NSE internal API: open/closed state of capital, currency and commodity markets. Needs session cookies from the homepage + Referer.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "nse-top-gainers",
+      "service": "NSE top gainers",
+      "category": "finance",
+      "api_class": "internal-undocumented",
+      "base_url": "https://www.nseindia.com",
+      "endpoint": "GET /api/live-analysis-variations?index=gainers",
+      "auth": "none",
+      "example": "-",
+      "description": "NSE internal API: top gainers/losers data (index, symbol, LTP, change). Session cookies + Referer required.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "open-er-api-rates",
       "service": "ExchangeRate-API open rates",
       "category": "finance",
@@ -872,6 +1523,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "sec-edgar-submissions",
+      "service": "SEC EDGAR submissions",
+      "category": "finance",
+      "api_class": "official-public",
+      "base_url": "https://data.sec.gov",
+      "endpoint": "GET /submissions/CIK{cik}.json",
+      "auth": "none",
+      "example": "0000320193 (Apple)",
+      "description": "SEC filings index; requires identifying User-Agent.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "stooq",
       "service": "Stooq CSV quotes",
       "category": "finance",
@@ -891,6 +1563,27 @@
         "content_type": "text/html"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "tickertape-stock-page-html",
+      "service": "Tickertape stock page",
+      "category": "finance",
+      "api_class": "html-scrape",
+      "base_url": "https://www.tickertape.in",
+      "endpoint": "GET /stocks/{slug}",
+      "auth": "none",
+      "example": "infosys-INFY",
+      "description": "HTML stock page with embedded JSON data.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "tickertape-stock-search",
@@ -954,6 +1647,27 @@
         "content_type": "text/html"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "dominos-home-html",
+      "service": "Domino's India home",
+      "category": "food",
+      "api_class": "html-scrape",
+      "base_url": "https://www.dominos.co.in",
+      "endpoint": "GET /",
+      "auth": "none",
+      "example": "-",
+      "description": "HTML storefront shell (low-value scrape target).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html;charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "swiggy-restaurants",
@@ -1187,6 +1901,48 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "zippopotam-in",
+      "service": "Zippopotam India",
+      "category": "geo",
+      "api_class": "official-public",
+      "base_url": "https://api.zippopotam.us",
+      "endpoint": "GET /in/{pin}",
+      "auth": "none",
+      "example": "411001",
+      "description": "Returned 404 for Indian PIN (US ZIPs work).",
+      "tested": "probe 404 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (404)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 404,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "zippopotam-us",
+      "service": "Zippopotam.us",
+      "category": "geo",
+      "api_class": "official-public",
+      "base_url": "https://api.zippopotam.us",
+      "endpoint": "GET /{country}/{postalcode}",
+      "auth": "none",
+      "example": "us/90210",
+      "description": "Postal code to place/coordinates (US works; IN returned 404).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "practo-search-html",
       "service": "Practo doctor search",
       "category": "health",
@@ -1316,6 +2072,69 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "ambitionbox-companies-html",
+      "service": "AmbitionBox companies",
+      "category": "jobs",
+      "api_class": "html-scrape",
+      "base_url": "https://www.ambitionbox.com",
+      "endpoint": "GET /list-of-companies",
+      "auth": "none",
+      "example": "-",
+      "description": "HTML company reviews/ratings listing.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "foundit-search-html",
+      "service": "Foundit search",
+      "category": "jobs",
+      "api_class": "html-scrape",
+      "base_url": "https://www.foundit.in",
+      "endpoint": "GET /srp/results?query={q}",
+      "auth": "none",
+      "example": "python",
+      "description": "HTML job results.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "indeed-html",
+      "service": "Indeed India jobs",
+      "category": "jobs",
+      "api_class": "html-scrape",
+      "base_url": "https://in.indeed.com",
+      "endpoint": "GET /jobs?q={q}",
+      "auth": "none",
+      "example": "python",
+      "description": "Returned 403 on probe.",
+      "tested": "probe 403 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (403)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 403,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "naukri-jobapi",
       "service": "Naukri job search API",
       "category": "jobs",
@@ -1335,6 +2154,48 @@
         "content_type": "application/json"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "naukri-search-html",
+      "service": "Naukri job search",
+      "category": "jobs",
+      "api_class": "html-scrape",
+      "base_url": "https://www.naukri.com",
+      "endpoint": "GET /{query}-jobs",
+      "auth": "none",
+      "example": "python",
+      "description": "HTML job listing page.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "wikidata-sparql",
+      "service": "Wikidata SPARQL",
+      "category": "knowledge",
+      "api_class": "official-public",
+      "base_url": "https://query.wikidata.org",
+      "endpoint": "GET /sparql?query={sparql}&format=json",
+      "auth": "none",
+      "example": "humans LIMIT 1",
+      "description": "SPARQL query endpoint for Wikidata; User-Agent required.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/sparql-results+json;charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "wikipedia-html",
@@ -2479,6 +3340,90 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "bookmyshow-home-html",
+      "service": "BookMyShow home",
+      "category": "media",
+      "api_class": "html-scrape",
+      "base_url": "https://in.bookmyshow.com",
+      "endpoint": "GET /",
+      "auth": "none",
+      "example": "-",
+      "description": "Returned Cloudflare 403 challenge.",
+      "tested": "probe 403 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (403)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 403,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "crunchyroll-search",
+      "service": "Crunchyroll discover search",
+      "category": "media",
+      "api_class": "internal-undocumented",
+      "base_url": "https://www.crunchyroll.com",
+      "endpoint": "GET /content/v2/discover/search?q={q}&n=1&type=top_results",
+      "auth": "none",
+      "example": "naruto",
+      "description": "Crunchyroll internal search API; returned 401 invalid_auth_token.",
+      "tested": "probe 401 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (401)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 401,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "devto-articles",
+      "service": "DEV Community articles",
+      "category": "media",
+      "api_class": "official-public",
+      "base_url": "https://dev.to",
+      "endpoint": "GET /api/articles?tag={tag}",
+      "auth": "none",
+      "example": "python",
+      "description": "DEV.to article feed.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "gaana-api",
+      "service": "Gaana apiv2 search",
+      "category": "media",
+      "api_class": "internal-undocumented",
+      "base_url": "https://gaana.com",
+      "endpoint": "GET /apiv2?type=search&q={q}",
+      "auth": "none",
+      "example": "arijit",
+      "description": "Gaana internal API; returned 404 HTML.",
+      "tested": "probe 404 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (404)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 404,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "goodreads-search-html",
       "service": "Goodreads search",
       "category": "media",
@@ -2584,6 +3529,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "itunes-search",
+      "service": "Apple iTunes Search API",
+      "category": "media",
+      "api_class": "official-public",
+      "base_url": "https://itunes.apple.com",
+      "endpoint": "GET /search?term={q}&media={type}",
+      "auth": "none",
+      "example": "python, software",
+      "description": "iTunes/App Store metadata search (apps, music, podcasts, books).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/javascript; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "jikan",
       "service": "Jikan (MyAnimeList)",
       "category": "media",
@@ -2603,6 +3569,48 @@
         "error": "<urlopen error timed out>"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "jiosaavn-autocomplete",
+      "service": "JioSaavn autocomplete",
+      "category": "media",
+      "api_class": "internal-undocumented",
+      "base_url": "https://www.jiosaavn.com",
+      "endpoint": "GET /api.php?__call=autocomplete.get&_format=json&_marker=0&cc=in&includeMetaTags=1&query={q}",
+      "auth": "none",
+      "example": "arijit",
+      "description": "JioSaavn web internal API: songs/albums/artists autocomplete; responds with JSON typed as text/html.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "jiosaavn-search",
+      "service": "JioSaavn search",
+      "category": "media",
+      "api_class": "internal-undocumented",
+      "base_url": "https://www.jiosaavn.com",
+      "endpoint": "GET /api.php?__call=search.getResults&q={q}&_format=json&_marker=0&cc=in&p=1&n={n}",
+      "auth": "none",
+      "example": "arijit",
+      "description": "JioSaavn web internal search API (songs with IDs, URLs, durations); JSON typed as text/html.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "kitsu-anime",
@@ -2668,6 +3676,112 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "medium-tag-html",
+      "service": "Medium tag page",
+      "category": "media",
+      "api_class": "html-scrape",
+      "base_url": "https://medium.com",
+      "endpoint": "GET /tag/{tag}",
+      "auth": "none",
+      "example": "python",
+      "description": "Connection reset on probe.",
+      "tested": "probe 403 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (403)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 403,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "metacritic-search-html",
+      "service": "Metacritic search",
+      "category": "media",
+      "api_class": "html-scrape",
+      "base_url": "https://www.metacritic.com",
+      "endpoint": "GET /search/{q}/",
+      "auth": "none",
+      "example": "avatar",
+      "description": "HTML search results.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html;charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "musicbrainz-recording",
+      "service": "MusicBrainz recording search",
+      "category": "media",
+      "api_class": "official-public",
+      "base_url": "https://musicbrainz.org",
+      "endpoint": "GET /ws/2/recording?query={q}&fmt=json",
+      "auth": "none",
+      "example": "python",
+      "description": "Music metadata search; 1 req/s and identifying User-Agent. Returned 200 at 00:45 IST, then 503 busy during the batch re-probe.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live (rate-limited at batch probe)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json",
+        "note": "200 at 00:45 IST single probe; batch probe hit 503 busy"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "myanimelist-search-html",
+      "service": "MyAnimeList search",
+      "category": "media",
+      "api_class": "html-scrape",
+      "base_url": "https://myanimelist.net",
+      "endpoint": "GET /anime.php?q={q}",
+      "auth": "none",
+      "example": "naruto",
+      "description": "HTML anime search results.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "openverse-images",
+      "service": "Openverse image search",
+      "category": "media",
+      "api_class": "official-public",
+      "base_url": "https://api.openverse.org",
+      "endpoint": "GET /v1/images/?q={q}",
+      "auth": "none",
+      "example": "cat",
+      "description": "CC-licensed image search (WordPress/Openverse).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "picsum-info",
       "service": "Lorem Picsum info",
       "category": "media",
@@ -2687,6 +3801,27 @@
         "content_type": "application/json"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "rottentomatoes-search-html",
+      "service": "Rotten Tomatoes search",
+      "category": "media",
+      "api_class": "html-scrape",
+      "base_url": "https://www.rottentomatoes.com",
+      "endpoint": "GET /search?search={q}",
+      "auth": "none",
+      "example": "avatar",
+      "description": "HTML search results with score JSON embedded.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "soundcloud-oembed",
@@ -2834,6 +3969,48 @@
         "content_type": "application/json"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "wikimedia-commons-api",
+      "service": "Wikimedia Commons API",
+      "category": "media",
+      "api_class": "official-public",
+      "base_url": "https://commons.wikimedia.org",
+      "endpoint": "GET /w/api.php?action=query&list=search&srsearch={q}&format=json",
+      "auth": "none",
+      "example": "cat",
+      "description": "Commons media search; identifies via User-Agent.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "youtube-channel-rss",
+      "service": "YouTube channel RSS",
+      "category": "media",
+      "api_class": "official-public",
+      "base_url": "https://www.youtube.com",
+      "endpoint": "GET /feeds/videos.xml?channel_id={id}",
+      "auth": "none",
+      "example": "UC_x5XG1OV2P6uZZ5FSM9Ttw",
+      "description": "Latest videos Atom feed for a channel.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/xml; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "youtube-oembed",
@@ -3025,6 +4202,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "bbc-news-rss",
+      "service": "BBC News RSS",
+      "category": "news",
+      "api_class": "official-public",
+      "base_url": "https://feeds.bbci.co.uk",
+      "endpoint": "GET /news/rss.xml",
+      "auth": "none",
+      "example": "-",
+      "description": "BBC top stories RSS.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/xml; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "gdelt-doc-api",
       "service": "GDELT DOC API",
       "category": "news",
@@ -3088,6 +4286,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "hacker-news-rss",
+      "service": "Hacker News RSS",
+      "category": "news",
+      "api_class": "official-public",
+      "base_url": "https://news.ycombinator.com",
+      "endpoint": "GET /rss",
+      "auth": "none",
+      "example": "-",
+      "description": "Front-page RSS.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/rss+xml; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "hn-firebase",
       "service": "Hacker News Firebase API",
       "category": "news",
@@ -3107,6 +4326,90 @@
         "content_type": "application/json; charset=utf-8"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "indianexpress-rss",
+      "service": "Indian Express RSS",
+      "category": "news",
+      "api_class": "official-public",
+      "base_url": "https://indianexpress.com",
+      "endpoint": "GET /feed/",
+      "auth": "none",
+      "example": "-",
+      "description": "Indian Express latest stories RSS.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/rss+xml; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "lemmy-post-list",
+      "service": "Lemmy post list",
+      "category": "news",
+      "api_class": "official-public",
+      "base_url": "https://lemmy.world",
+      "endpoint": "GET /api/v3/post/list?limit={n}",
+      "auth": "none",
+      "example": "1",
+      "description": "Lemmy federated link aggregator API (keyless read).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "lobsters-rss",
+      "service": "Lobsters RSS",
+      "category": "news",
+      "api_class": "official-public",
+      "base_url": "https://lobste.rs",
+      "endpoint": "GET /rss",
+      "auth": "none",
+      "example": "-",
+      "description": "Lobsters story feed.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/rss+xml"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "producthunt-feed",
+      "service": "Product Hunt feed",
+      "category": "news",
+      "api_class": "official-public",
+      "base_url": "https://www.producthunt.com",
+      "endpoint": "GET /feed",
+      "auth": "none",
+      "example": "-",
+      "description": "Product Hunt Atom feed.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/atom+xml; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "tradingview-news",
@@ -3211,6 +4514,48 @@
       "status": "down",
       "raw_status": null,
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "confirmtkt-schedule",
+      "service": "ConfirmTkt train schedule",
+      "category": "rail",
+      "api_class": "internal-undocumented",
+      "base_url": "https://securedapi.confirmtkt.com",
+      "endpoint": "GET /api/platform/trainbooking/trainschedule?trainNo={train}",
+      "auth": "none",
+      "example": "12002",
+      "description": "ConfirmTkt internal API; probe returned 404.",
+      "tested": "probe 404 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (404)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 404,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "irctc-trainlist",
+      "service": "IRCTC train list",
+      "category": "rail",
+      "api_class": "internal-undocumented",
+      "base_url": "https://www.irctc.co.in",
+      "endpoint": "GET /eticketing/protected/mapps1/trainlist",
+      "auth": "none",
+      "example": "-",
+      "description": "IRCTC internal endpoint; returned 200 with an empty body (needs session/headers).",
+      "tested": "probe 200 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (200)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": ""
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "99acres-search-html",
@@ -3358,6 +4703,27 @@
         "content_type": "application/json; charset=utf-8"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "stackoverflow-feeds",
+      "service": "Stack Overflow feeds",
+      "category": "reference",
+      "api_class": "official-public",
+      "base_url": "https://stackoverflow.com",
+      "endpoint": "GET /feeds",
+      "auth": "none",
+      "example": "-",
+      "description": "Site-wide question/answer Atom feeds (also /feeds/tag?tagnames=python).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/atom+xml"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "urban-dictionary-define",
@@ -3613,6 +4979,48 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "bing-search-html",
+      "service": "Bing web search",
+      "category": "search",
+      "api_class": "html-scrape",
+      "base_url": "https://www.bing.com",
+      "endpoint": "GET /search?q={q}",
+      "auth": "none",
+      "example": "python",
+      "description": "Server-rendered Bing results HTML.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "brave-search-html",
+      "service": "Brave Search",
+      "category": "search",
+      "api_class": "html-scrape",
+      "base_url": "https://search.brave.com",
+      "endpoint": "GET /search?q={q}",
+      "auth": "none",
+      "example": "python",
+      "description": "Returned 429 captcha on probe.",
+      "tested": "probe 429 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (429)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 429,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "ddg-html",
       "service": "DuckDuckGo HTML results",
       "category": "search",
@@ -3740,6 +5148,69 @@
       },
       "source_language": "en",
       "source_url": "https://hn.algolia.com"
+    },
+    {
+      "id": "marginalia-search-html",
+      "service": "Marginalia search",
+      "category": "search",
+      "api_class": "html-scrape",
+      "base_url": "https://search.marginalia.nu",
+      "endpoint": "GET /search?query={q}",
+      "auth": "none",
+      "example": "python",
+      "description": "Indie/non-commercial search engine HTML results.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html;charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "mojeek-search-html",
+      "service": "Mojeek search",
+      "category": "search",
+      "api_class": "html-scrape",
+      "base_url": "https://www.mojeek.com",
+      "endpoint": "GET /search?q={q}",
+      "auth": "none",
+      "example": "python",
+      "description": "Independent search engine HTML results.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "yahoo-search-html",
+      "service": "Yahoo Search",
+      "category": "search",
+      "api_class": "html-scrape",
+      "base_url": "https://search.yahoo.com",
+      "endpoint": "GET /search?p={q}",
+      "auth": "none",
+      "example": "python",
+      "description": "Returned 500 on probe.",
+      "tested": "probe 500 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (500)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 500,
+        "content_type": ""
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "yep-search",
@@ -3932,6 +5403,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "mastodon-public-timeline",
+      "service": "Mastodon public timeline",
+      "category": "social",
+      "api_class": "official-public",
+      "base_url": "https://mastodon.social",
+      "endpoint": "GET /api/v1/timelines/public",
+      "auth": "none",
+      "example": "-",
+      "description": "Returned 422: public timeline now requires an authenticated user on mastodon.social.",
+      "tested": "probe 422 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (422)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 422,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "reddit-json",
       "service": "Reddit JSON",
       "category": "social",
@@ -3972,6 +5464,27 @@
         "content_type": "text/html; charset=utf-8"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "reddit-rss",
+      "service": "Reddit RSS",
+      "category": "social",
+      "api_class": "official-public",
+      "base_url": "https://www.reddit.com",
+      "endpoint": "GET /r/{sub}/hot.rss",
+      "auth": "none",
+      "example": "python",
+      "description": "Returned 404 on probe.",
+      "tested": "probe 404 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (404)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 404,
+        "content_type": "application/atom+xml; charset=UTF-8"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "twitter-syndication",
@@ -4091,6 +5604,48 @@
       "source_url": "https://api.mymemory.translated.net"
     },
     {
+      "id": "db-transport-rest",
+      "service": "DB transport.rest",
+      "category": "transport",
+      "api_class": "official-public",
+      "base_url": "https://v6.db.transport.rest",
+      "endpoint": "GET /locations?query={q}",
+      "auth": "none",
+      "example": "Berlin",
+      "description": "DNS did not resolve on probe.",
+      "tested": "probe ERR 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (ERR)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": "ERR",
+        "error": "<urlopen error [Errno 7] No address associated with hostname>"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "makemytrip-home-html",
+      "service": "MakeMyTrip home",
+      "category": "transport",
+      "api_class": "html-scrape",
+      "base_url": "https://www.makemytrip.com",
+      "endpoint": "GET /",
+      "auth": "none",
+      "example": "-",
+      "description": "Probe timed out.",
+      "tested": "probe ERR 2026-12-28",
+      "verified": null,
+      "status": "rejected",
+      "raw_status": "rejected (ERR)",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": "ERR",
+        "error": "The read operation timed out"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "ola-home-html",
       "service": "Ola Cabs home",
       "category": "transport",
@@ -4110,6 +5665,90 @@
         "content_type": "text/html; charset=UTF-8"
       },
       "source_url": "live probe 2026-12-27"
+    },
+    {
+      "id": "opensky-states",
+      "service": "OpenSky aircraft states",
+      "category": "transport",
+      "api_class": "official-public",
+      "base_url": "https://opensky-network.org",
+      "endpoint": "GET /api/states/all",
+      "auth": "none",
+      "example": "-",
+      "description": "Live ADS-B aircraft state vectors (keyless anonymous tier is rate-limited).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "redbus-home-html",
+      "service": "RedBus home",
+      "category": "transport",
+      "api_class": "html-scrape",
+      "base_url": "https://www.redbus.in",
+      "endpoint": "GET /",
+      "auth": "none",
+      "example": "-",
+      "description": "Server-rendered bus booking shell with embedded state.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "text/html"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "transitous-geocode",
+      "service": "Transitous geocode",
+      "category": "transport",
+      "api_class": "official-public",
+      "base_url": "https://api.transitous.org",
+      "endpoint": "GET /api/v1/geocode?text={q}",
+      "auth": "none",
+      "example": "Berlin",
+      "description": "Open public-transit routing/geocoding API (GTFS/OSM).",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
+      "id": "transport-opendata-ch",
+      "service": "Swiss transport API (opendata.ch)",
+      "category": "transport",
+      "api_class": "official-public",
+      "base_url": "https://transport.opendata.ch",
+      "endpoint": "GET /v1/locations?query={q}",
+      "auth": "none",
+      "example": "Zurich",
+      "description": "Swiss public transport station lookup, connections, departures.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "source_url": "live probe 2026-12-28"
     },
     {
       "id": "google-translate-tts-unofficial",
@@ -4284,6 +5923,27 @@
       "source_url": "live probe 2026-12-27"
     },
     {
+      "id": "open-meteo-marine",
+      "service": "Open-Meteo marine",
+      "category": "weather",
+      "api_class": "official-public",
+      "base_url": "https://marine-api.open-meteo.com",
+      "endpoint": "GET /v1/marine?latitude={lat}&longitude={lon}&current=wave_height",
+      "auth": "none",
+      "example": "19.07, 72.87",
+      "description": "Wave height, swell, sea surface temperature.",
+      "tested": "200 verified 2026-12-28",
+      "verified": "2026-12-28",
+      "status": "live",
+      "raw_status": "live",
+      "live_check": {
+        "date": "2026-12-28",
+        "http": 200,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "source_url": "live probe 2026-12-28"
+    },
+    {
       "id": "rainviewer-weather-maps",
       "service": "RainViewer weather maps",
       "category": "weather",
@@ -4349,9 +6009,9 @@
   ],
   "classes": {
     "unofficial-service": 49,
-    "official-public": 96,
-    "html-scrape": 22,
-    "internal-undocumented": 28,
+    "official-public": 129,
+    "html-scrape": 52,
+    "internal-undocumented": 44,
     "mcp": 16
   }
 }
